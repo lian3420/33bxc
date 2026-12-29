@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>33小纯努力中</title>
+    <meta name="description" content="让相同的合照碰在一起，解锁下一张。">
+    <meta name="theme-color" content="#ffe9a1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="33小纯努力中">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="renderer" content="webkit">
+    <meta name="full-screen" content="yes">
+    <meta name="x5-fullscreen" content="true">
+    <meta name="x5-page-mode" content="app">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="33小纯努力中">
+    <meta property="og:description" content="让相同的合照碰在一起，解锁下一张。">
+    <meta property="og:image" content="./res/share.jpg">
+    <link rel="icon" type="image/png" href="./res/icon.png">
+    <link rel="apple-touch-icon" href="./res/icon.png">
+    <link rel="stylesheet" href="./style-mobile.css">
+</head>
+<body>
+    <div id="canvasDiv">
+        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="0" aria-label="33小纯努力中"></canvas>
+    </div>
+
+    <header id="splash">
+        <div class="wordmark">
+            <span aria-hidden="true">🐬</span>
+            <h1>33小纯努力中</h1>
+            <span aria-hidden="true">🕊️</span>
+        </div>
+        <progress id="load-progress" max="100" aria-label="游戏加载进度"></progress>
+    </header>
+
+    <audio id="bgm" preload="none" loop></audio>
+    <div id="music-controls" role="group" aria-label="背景音乐" hidden>
+        <button id="music-btn" type="button" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 5v12.7a3.8 2.9 -20 1 1-2-2.55V4l14-3v14.3a3.8 2.9 -20 1 1-2-2.55V6z"/>
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/>
+            </svg>
+        </button>
+        <button id="next-track-btn" type="button" aria-label="下一首" title="下一首">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5 4.9a1 1 0 0 1 1.54-.84l10 7.1a1 1 0 0 1 0 1.68l-10 7.1A1 1 0 0 1 5 19.1z"/>
+                <rect x="17.5" y="4" width="2.5" height="16" rx="1.2"/>
+            </svg>
+        </button>
+        <span id="music-status" role="status"></span>
+    </div>
+
+    <script src="./src/music.js"></script>
+    <script src="./src/settings.js"></script>
+    <script src="./src/extraSettings.js"></script>
+    <script src="./main.js"></script>
+    <script src="./cocos2d-js-min.js"></script>
+    <script>window.boot();</script>
+</body>
+</html>
