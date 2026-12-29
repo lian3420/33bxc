@@ -1152,6 +1152,10 @@ window.__require = function e(t, n, o) {
           cc.find("Canvas/bgLayer").setContentSize(cc.winSize);
         }, t.prototype.update = function (e) {
           if (this.boardHeight !== cc.winSize.height) this.resizeBoard();
+          if (wuDi) {
+            this.lineNode.children[0].active = false;
+            return;
+          }
           a.default.GameUpdateCtrl, this.lineNode.children[0].y - n.Instance.fruitHeigth < 100 && this.lineNode.children[0].y - n.Instance.fruitHeigth >= 0 && (this.lineNode.children[0].active = !0), this.lineNode.children[0].y - n.Instance.fruitHeigth > 100 && (this.lineNode.children[0].active = !1)
         }, t.prototype.end = function () {
           var e = this;
@@ -1169,7 +1173,7 @@ window.__require = function e(t, n, o) {
           }
         }, t.prototype.testEnd = function () {
           var e = this;
-          if (this.lineNode.children[0].y - n.Instance.fruitHeigth < -20 && 0 == this.endOne) {
+          if (!wuDi && this.lineNode.children[0].y - n.Instance.fruitHeigth < -20 && 0 == this.endOne) {
             for (var t = 0; t < this.fruitNode.children.length; t++) this.fruitNode.children[t].removeComponent(cc.PhysicsCircleCollider), this.fruitNode.children[t].removeComponent(cc.RigidBody);
             for (var o = function (t) {
               setTimeout(function () {
@@ -3424,7 +3428,7 @@ window.__require = function e(t, n, o) {
           && this.endCtrl
           && 0 == this.endOne
           && this.testEndDJS > 3
-          && wuDi) { // 无敌模式
+          && !wuDi && a.default.GameUpdateCtrl) {
             a.default.GameUpdateCtrl = !1, a.default.playerTouch = !1;
             for (var n = 0; n < cc.find("Canvas/fruitNode").children.length; n++) cc.find("Canvas/fruitNode").children[n].removeComponent(cc.PhysicsCircleCollider), cc.find("Canvas/fruitNode").children[n].removeComponent(cc.RigidBody);
             this.node.color = cc.Color.RED, cc.tween(this.node).to(.3, {

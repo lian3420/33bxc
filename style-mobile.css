@@ -138,7 +138,8 @@ canvas {
     top: max(12px, env(safe-area-inset-top));
     right: max(12px, env(safe-area-inset-right));
     z-index: 3;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
     gap: 8px;
     touch-action: manipulation;
 }
@@ -164,13 +165,52 @@ canvas {
 @media (orientation: landscape) and (max-height: 560px) {
     #music-controls:not([hidden]) {
         position: fixed;
-        flex-direction: column;
+        grid-template-columns: 1fr;
+        justify-items: end;
     }
 }
 
 #music-controls button:focus-visible { outline: 3px solid #20648b; outline-offset: 3px; }
 #music-controls button:active { transform: translateY(2px); box-shadow: none; }
 #music-controls button[aria-pressed="true"] { background: #894820; color: #fff0b3; }
+#music-controls #invincible-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 34px;
+    margin-top: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0 6px;
+    white-space: nowrap;
+    font: 700 13px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.mode-switch {
+    width: 24px;
+    padding: 2px;
+    border-radius: 12px;
+    background: #bb8a57;
+}
+.mode-switch::after {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+}
+#music-controls #invincible-btn[aria-pressed="true"] {
+    background: #167550;
+    border-color: #135336;
+    box-shadow: 0 3px #135336;
+    color: #fff;
+}
+#invincible-btn[aria-pressed="true"] .mode-switch { background: #abe2ba; }
+#invincible-btn[aria-pressed="true"] .mode-switch::after {
+    transform: translateX(10px);
+    background: #135336;
+}
 #music-controls svg { width: 21px; height: 21px; }
 #music-btn[aria-pressed="true"] .play-icon,
 #music-btn[aria-pressed="false"] .pause-icon { display: none; }

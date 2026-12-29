@@ -20,6 +20,7 @@
     <link rel="icon" type="image/png" href="./res/icon.png">
     <link rel="apple-touch-icon" href="./res/icon.png">
     <link rel="stylesheet" href="./style-mobile.css">
+    <link rel="preload" href="./src/project.js" as="script" crossorigin="anonymous">
 </head>
 <body>
     <div id="canvasDiv">
@@ -36,7 +37,7 @@
     </header>
 
     <audio id="bgm" preload="auto" loop></audio>
-    <div id="music-controls" role="group" aria-label="背景音乐" hidden>
+    <div id="music-controls" role="group" aria-label="游戏设置" hidden>
         <button id="music-btn" type="button" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
             <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M9 5v12.7a3.8 2.9 -20 1 1-2-2.55V4l14-3v14.3a3.8 2.9 -20 1 1-2-2.55V6z"/>
@@ -50,6 +51,9 @@
                 <path d="M5 4.9a1 1 0 0 1 1.54-.84l10 7.1a1 1 0 0 1 0 1.68l-10 7.1A1 1 0 0 1 5 19.1z"/>
                 <rect x="17.5" y="4" width="2.5" height="16" rx="1.2"/>
             </svg>
+        </button>
+        <button id="invincible-btn" type="button" aria-pressed="false" title="开启无敌模式，触顶也能继续玩">
+            <span class="mode-switch" aria-hidden="true"></span>无敌模式
         </button>
         <span id="music-status" role="status"></span>
     </div>

@@ -3,7 +3,38 @@ if (false) {
     BK.Script.loadlib('GameRes://libs/qqplay-adapter.js');
 }
 
-window.boot = function() {
+// 和引擎并行下载场景数据、贴图。资源包缺失时仍可用原版的单文件加载方式。
+const startupAssets = new Promise(resolve => {
+    const request = new XMLHttpRequest();
+    request.open('GET', 'res/startup.json');
+    request.responseType = 'json';
+    request.timeout = 45000;
+    request.onloadend = () => resolve(request.status === 200 ? request.response : null);
+    request.send();
+});
+
+function useStartupAssets(files) {
+    if (!files) return;
+    const { png, json } = cc.loader.downloader.extMap;
+    cc.loader.addDownloadHandlers({
+        json(item, done) {
+            return files[item.url] || json.call(this, item, done);
+        },
+        png(item, done) {
+            const url = files[item.url];
+            if (!url) return png.call(this, item, done);
+            // 保留原始 UUID 和缓存键。不能解码 WebP 的浏览器回退到原 PNG。
+            const image = new Image();
+            image.id = item.id;
+            image.onload = () => done(null, image);
+            image.onerror = () => png.call(this, item, done);
+            image.src = url;
+        }
+    });
+}
+
+window.boot = async function() {
+    useStartupAssets(await startupAssets);
 
     var settings = window._CCSettings;
     window._CCSettings = undefined;
@@ -104,11 +135,9 @@ window.boot = function() {
                 cc.view.enableAutoFullScreen(false);
             }
 
-            // Limit downloading max concurrent task to 2,
-            // more tasks simultaneously may cause performance draw back on some android system / browsers.
-            // You can adjust the number based on your own test result, you have to set it before any loading process to take effect.
+            // 允许音效并行下载，同时限制安卓设备并发解码的贴图数量。
             if (cc.sys.isBrowser && cc.sys.os === cc.sys.OS_ANDROID) {
-                cc.macro.DOWNLOAD_MAX_CONCURRENT = 2;
+                cc.macro.DOWNLOAD_MAX_CONCURRENT = 6;
             }
         }
 

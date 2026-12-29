@@ -5,8 +5,18 @@
 // 额外分数：修改数字
 let extraScore = 1;
 
-// 无敌模式：true 改为 false
-let wuDi = true;
+// 无敌模式默认关闭，当次打开游戏期间可以随时切换。
+let wuDi = false;
+const invincibleButton = document.getElementById('invincible-btn');
+function updateInvincibleButton() {
+  invincibleButton.setAttribute('aria-pressed', String(wuDi));
+  invincibleButton.title = wuDi ? '关闭无敌模式，恢复触顶判定' : '开启无敌模式，触顶也能继续玩';
+}
+invincibleButton.addEventListener('click', () => {
+  wuDi = !wuDi;
+  updateInvincibleButton();
+});
+updateInvincibleButton();
 
 // 开局合照序号为 0 到 10。
 let firstFruit = 0;
