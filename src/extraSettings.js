@@ -29,7 +29,7 @@ let setFruits = {
 const fruitBounce = 0.8;
 
 // 落地、连击和合成音效的音量倍率，1 为原音量。
-const impactVolume = 0.7;
+const impactVolume = 0.2;
 
 function photoPop(t) {
   const scale = cc.easing.backOut(t);

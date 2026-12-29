@@ -64,12 +64,15 @@ window.boot = function() {
         var progress = document.getElementById('load-progress');
         cc.loader.onProgress = function(completed, total) {
             if (total > 1) {
-                progress.value = Math.max(progress.value, Math.round(completed * 100 / total));
+                progress.value = Math.max(progress.value, Math.round(completed * 95 / total));
             }
         };
         cc.director.once(cc.Director.EVENT_AFTER_SCENE_LAUNCH, function() {
-            document.body.classList.add('ready');
-            document.getElementById('music-controls').hidden = false;
+            bgmReady.then(function() {
+                progress.value = 100;
+                document.body.classList.add('ready');
+                document.getElementById('music-controls').hidden = false;
+            });
         });
     }
 
